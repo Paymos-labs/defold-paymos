@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: LuaJIT 2.1 & Lua 5.1 Conformance
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install LuaJIT and Lua 5.1
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends luajit lua5.1
+
+      - name: Run full conformance & Defold client test suite on LuaJIT 2.1 (Desktop/Mobile runtime)
+        run: luajit tests/run_tests.lua
+
+      - name: Run full conformance & Defold client test suite on Lua 5.1 (HTML5 pure-arithmetic runtime)
+        run: lua5.1 tests/run_tests.lua
